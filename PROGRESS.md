@@ -1661,3 +1661,11 @@ Agents: hvac-content (Gate 1, 3 Läufe), code-reviewer (Diff + Kontaktdaten), co
 ### Geaenderte Dateien
 `src/app/karriere/page.tsx`, `docs/qa/karriere-bewerben.mjs`, `docs/qa/kontrast.mjs` (neu), `docs/qa/site-overflow.mjs`, `VALIDATION_REPORT.md`
 Agents: hvac-content (Gate 1), code-reviewer (Diff + Kontaktdaten), code-simplifier ×2, linear-verifier ×2
+
+## Session 2026-11-29 (Karriere: Aufgabe der Monteurstelle gekürzt)
+
+### Completed
+- [x] Anzeige „Anlagenmechaniker SHK / SHK-Geselle“: Aufgabe „Montage von Wärmepumpen, Heizkörpern und Armaturen“ auf „Montage von Wärmepumpen“ gekürzt (Auftrag Jev 29.11., HEC-245 Nachtrag)
+
+### Geaenderte Dateien
+`src/app/karriere/page.tsx`, `VALIDATION_REPORT.md`

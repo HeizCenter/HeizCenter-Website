@@ -116,7 +116,7 @@ const STELLEN: Stelle[] = [
         titel: "Deine Aufgaben",
         punkte: [
           "Installation und Inbetriebnahme von Heizungs-, Sanitär- und Lüftungsanlagen",
-          "Montage von Wärmepumpen, Heizkörpern und Armaturen",
+          "Montage von Wärmepumpen",
           "Sanitärinstallationen im Neubau und im Bestand",
           "Wartung, Reparatur und Störungsbeseitigung an bestehenden Anlagen",
           "Dokumentation der ausgeführten Arbeiten",

@@ -1,3 +1,21 @@
+# Content Validation Report - 2026-11-29 (HEC-245, Nachtrag)
+
+## Karriere: Aufgabe der Monteurstelle gekürzt
+
+### Geprüfte Änderungen
+- `src/app/karriere/page.tsx`, Anzeige „Anlagenmechaniker SHK / SHK-Geselle (m/w/d) – Montage“, Liste „Deine Aufgaben“: aus „Montage von Wärmepumpen, Heizkörpern und Armaturen“ wird „Montage von Wärmepumpen“. Auftrag Jev 29.11.2026 („Montage von Heizkörpern und Armaturen“ soll raus).
+
+### Gate 1: Fachliche Prüfung
+- **Status:** nicht erneut gefahren — reine Streichung auf Wunsch des Auftraggebers, keine neue Aussage; der verbleibende Wortlaut war Teil des am 27.11. freigegebenen Textes.
+
+### Gate 2: Kontaktdaten-Validierung
+- Keine Kontaktdaten berührt; `karriere-bewerben.mjs` nach dem Deploy gegen Prod: siehe PROGRESS.md.
+
+### Ergebnis
+COMMIT FREIGEGEBEN
+
+---
+
 # Content Validation Report - 2026-11-27 (HEC-247)
 
 ## Karriere: Seite aufgewertet, Bewerbung per E-Mail und WhatsApp statt Kontaktformular
