@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Phone, MessageCircle } from "lucide-react";
+import { Home, Menu, Phone, MessageCircle } from "lucide-react";
 import { CONTACT, getPhoneLink } from "@/lib/config/contact";
 
+// Die Startseite steht nicht in der Liste: am Rechner führt das Haus-Symbol dorthin, im Burger-Menü die Wortmarke.
 const navigation = [
-  { name: "Home", href: "/" },
   { name: "Wärmepumpe", href: "/waermepumpe" },
   { name: "Heizung", href: "/heizung" },
   { name: "Sanitär", href: "/sanitaer" },
@@ -19,6 +19,7 @@ const navigation = [
   { name: "Partner", href: "/partner" },
   { name: "Standorte", href: "/standorte" },
   { name: "Ratgeber", href: "/blog" },
+  { name: "Karriere", href: "/karriere" },
   { name: "Kontakt", href: "/kontakt" },
 ];
 
@@ -40,10 +41,20 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
       <div className="container flex h-16 items-center">
         {/* Desktop Navigation - Left Side.
-            Erst ab xl (1280 px): 11 Links + Telefon/WhatsApp/CTA brauchen 1342 px — zwischen 768 und
-            1365 px lief die Leiste über den Rand (iPad, 1280er-Laptops; HEC-187). Darunter das Burger-Menü,
-            von 1280 bis 1365 px Telefon/WhatsApp nur als Icon. */}
+            Erst ab xl (1280 px): zwischen 768 und 1365 px lief die Leiste über den Rand (iPad,
+            1280er-Laptops; HEC-187). Darunter das Burger-Menü. Von 1280 bis 1365 px Telefon und WhatsApp
+            nur als Icon, die Telefonnummer ab 1366 px, das Wort „WhatsApp“ ab 1400 px — seit „Karriere“
+            im Menü steht (29.11.2026), reicht der Platz bei 1366 px nicht mehr für beide Beschriftungen.
+            Die Startseite ist ein Symbol statt des Worts „Home“, sonst passt die Leiste auch ab 1400 px nicht. */}
         <nav className="hidden xl:flex items-center space-x-4 lg:space-x-5">
+          <Link
+            href="/"
+            aria-label="Startseite"
+            title="Startseite"
+            className="-m-1 rounded p-1 transition-colors hover:text-[#0F5B78]"
+          >
+            <Home className="h-4 w-4" aria-hidden="true" />
+          </Link>
           {navigation.map((item) => (
             <Link
               key={item.name}
@@ -75,7 +86,7 @@ export function Header() {
             className="flex items-center gap-1.5 text-sm hover:text-[#0F5B78] transition-colors"
           >
             <MessageCircle className="h-4 w-4" />
-            <span className="font-medium whitespace-nowrap hidden min-[1366px]:inline">WhatsApp</span>
+            <span className="font-medium whitespace-nowrap hidden min-[1400px]:inline">WhatsApp</span>
           </a>
           <Button asChild className="bg-[#FFCA28] hover:bg-[#F5B800] text-slate-900 font-semibold whitespace-nowrap">
             <Link href="/kontakt">Beratung anfragen</Link>

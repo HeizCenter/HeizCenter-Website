@@ -1667,5 +1667,8 @@ Agents: hvac-content (Gate 1), code-reviewer (Diff + Kontaktdaten), code-simplif
 ### Completed
 - [x] Anzeige „Anlagenmechaniker SHK / SHK-Geselle“: Aufgabe „Montage von Wärmepumpen, Heizkörpern und Armaturen“ auf „Montage von Wärmepumpen“ gekürzt (Auftrag Jev 29.11., HEC-245 Nachtrag)
 
+- [x] **„Karriere“ im Hauptmenü** (Auftrag Jev 29.11., HEC-247 Nachtrag): Link vor „Kontakt“, am Rechner und im Burger-Menü. Am Rechner hat die Leiste keine Wortmarke — „Home“ war dort der einzige Weg zur Startseite, deshalb jetzt ein Haus-Symbol statt des Worts. Das Wort „WhatsApp“ erscheint erst ab 1400 px (vorher 1366 px); die Telefonnummer bleibt ab 1366 px. Freiraum zwischen Menü und rechter Gruppe: 117 px bei 1280, 65 px bei 1366, 24 px ab 1400
+- [x] `header-widths.mjs` verschärft: Menü und rechte Gruppe müssen im Innenraum bleiben und 8 px Abstand halten (ein Überlauf bis 32 px verschwand bisher im Seitenrand), dazu Breiten 1399/1400 und die Links „Karriere“ und Startseite. Gegenprobe über verfälschenden Proxy (alte Schwelle 1366 px): rot bei 1366 mit 0 px Abstand, während `scrollWidth` unauffällig bleibt
+
 ### Geaenderte Dateien
-`src/app/karriere/page.tsx`, `VALIDATION_REPORT.md`
+`src/app/karriere/page.tsx`, `src/components/layout/header.tsx`, `docs/qa/header-widths.mjs`, `VALIDATION_REPORT.md`
