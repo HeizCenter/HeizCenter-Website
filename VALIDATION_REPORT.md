@@ -1,3 +1,38 @@
+# Content Validation Report - 2026-12-03 (HEC-224, Teil 1)
+
+## Herkunft einer Anfrage: neuer Absatz in der Datenschutzerklärung
+
+### Anlass
+Entscheid Jev 03.12.2026: Der Tag-Manager bleibt hinter der Einwilligung (HEC-145, Variante A). Stattdessen bekommt jede Formularanfrage ihre Herkunft mit (Quelle, Medium, Kampagne, erste Seite, verweisende Website), unabhängig vom Cookie-Banner und ohne Speicherung auf dem Gerät.
+
+### Geprüfte Änderungen
+- `src/app/datenschutz/page.tsx`: neuer Absatz „Herkunft Ihrer Anfrage“ im Abschnitt zu den Formularen; „Stand: Dezember 2026“. Kein anderer Text geändert.
+- Technik dazu (kein Content): `src/lib/attribution.ts`, `src/components/analytics/attribution-capture.tsx`, `src/components/analytics/internal-links.tsx`, drei Formulare, drei API-Routen, `src/lib/api/crm.ts`, `src/lib/api/n8n-webhooks.ts`, `src/app/blog/[slug]/page.tsx` (interne Links im Artikel ohne Neuladen), `src/app/rechner/page.tsx` (Knopf als `Link`), `docs/qa/lead-herkunft.mjs`.
+
+### Gate 1: Fachliche Prüfung
+- **Prüfer:** security-reviewer (Datenschutztext, kein SHK-Inhalt — `hvac-content` ist hier nicht zuständig)
+- **Status:** APPROVED (Urteil „FREIGEGEBEN“ in der Nachprüfung vom 03.12.)
+- **Anmerkungen:** Der Absatz wurde Satz für Satz gegen den Code gelesen: übertragen werden drei Kampagnenwerte, der Pfad der ersten Seite, von der verweisenden Website nur die Domain und ob ein Anzeigenklick von Google oder Microsoft vorlag; die Klick-Kennung selbst nicht; kein Schreibzugriff auf Cookie oder Speicher des Geräts. Erster Durchgang war BLOCKIERT: Der Entwurf übertrug zusätzlich die Auswahl im Cookie-Banner, obwohl dieselbe Seite zusagt, dass darüber kein Protokoll auf unseren Servern geführt wird. Die Auswahl wird deshalb nicht mehr übertragen (verschoben nach Teil 2, HEC-223).
+- **Abweichung vom freigegebenen Wortlaut:** Jev hat am 03.12. eine frühere Fassung freigegeben. Gegenüber dieser fehlt „und Ihre Auswahl im Cookie-Banner“; neu sind der Hinweis, dass von der verweisenden Website nur die Domain übernommen und die Klick-Kennung nicht übermittelt wird. Im Bericht an Jev benannt.
+
+### Gate 2: Kontaktdaten-Validierung
+- Keine Kontaktdaten berührt: in den hinzugefügten Zeilen aller Dateien 0 Treffer für Telefonnummer, E-Mail-Adresse, WhatsApp-, `tel:`- oder `mailto:`-Ziel (grep über Diff und neue Dateien).
+
+### Technische Prüfung (lokal, nach der letzten Änderung)
+- `docs/qa/lead-herkunft.mjs` ohne `BASE` (Browser → API-Route → abgefangener Webhook): PASS, 98 Prüfungen. Sieben Wege (Kampagne, Anzeigenklick mit Ablehnung, Verweis, Teilauswahl, Neuladen, Link im Artikel, Rechner) und die Säuberung in allen drei Routen.
+- Gegenprobe mit zehn gezielten Defekten (Formular sendet keine Herkunft, Klick-Kennung wird durchgereicht, Einstieg in `sessionStorage`, zwei Routen ohne Säuberung, Einstieg bei jedem Aufruf neu gelesen, Cookie-Auswahl wieder gesendet, Artikel-Links laden neu, eigene Domain als verweisende Website, Rechner-Knopf als einfacher Link): alle zehn FAIL.
+- Typecheck, Lint, Build: ohne Befund.
+- Zwei Schutzzeilen in `internal-links.tsx` nach dem Hinweis des Prüfers (Link ohne `href`, Pfad mit „//“ am Anfang): am Quelltext des Routers belegt, im Lauf ungeprüft — heute enthält kein Artikel einen solchen Link.
+
+### Grenzen
+- Der Einstieg lebt nur im Arbeitsspeicher der Seite. Nach Neuladen, neuem Tab oder dem Neuladen beim Widerruf der Einwilligung steht als verweisende Website „intern“; die Anfrage zählt dann als „Einstieg unbekannt“.
+- Einfache Links auf den Rechtsseiten laden weiterhin neu.
+
+### Ergebnis
+COMMIT FREIGEGEBEN
+
+---
+
 # Content Validation Report - 2026-11-29 (HEC-245, Nachtrag)
 
 ## Karriere: Aufgabe der Monteurstelle gekürzt

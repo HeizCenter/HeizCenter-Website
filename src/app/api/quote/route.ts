@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { quoteFormSchema } from "@/lib/validations/contact";
 import { submitQuoteRequest } from "@/lib/api/crm";
+import { sanitizeAttribution } from "@/lib/attribution";
 import { checkRateLimit, getClientIp, RATE_LIMITS } from "@/lib/rate-limit";
 
 /**
@@ -46,6 +47,7 @@ export async function POST(request: NextRequest) {
       buildingYear: validatedData.buildingYear,
       residents: validatedData.residents,
       estimatedCost: validatedData.estimatedCost,
+      attribution: sanitizeAttribution(body.attribution),
     });
 
     if (!result.success) {
