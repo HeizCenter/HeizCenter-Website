@@ -1690,7 +1690,8 @@ Anlass: Der Anzeigen-Dienstleister bat darum, den Tag-Manager ohne Zustimmung zu
 - Einfache Links auf den Rechtsseiten laden weiterhin neu; nach Neuladen oder neuem Tab zählt die Anfrage als „Einstieg unbekannt“
 
 ### Offene Punkte
-- [ ] n8n W-01 und Odoo tragen die Herkunft noch nicht; Paket liegt in `_docs/n8n/hec224_lead_herkunft/` im Hub (Stand siehe HEC-224)
+- [x] n8n W-01 und Odoo tragen die Herkunft seit 03.12. 16:46 UTC (Freigabe Jev): zwölf Stammwerte für Herkunft und Medium, Seitenkette in W-01, geteilter Favorit „Website-Anfragen nach Herkunft“ unter CRM → Berichtswesen → Leads, Handbuch-Seite im Wiki. Belegt mit je einer echten Testanfrage pro Formular über die Website (Leads 2671–2673, danach archiviert). Paket, Rückweg und Nachweise in `_docs/n8n/hec224_lead_herkunft/` im Hub
+- [ ] Nur der Kunde: Andrej sieht den Favoriten in Odoo (HEC-224, letzte DoD-Zeile); seine Freigabe des Absatzes „Herkunft Ihrer Anfrage“ ist nicht dokumentiert
 
 ### Geaenderte Dateien
 `src/lib/attribution.ts` (neu), `src/components/analytics/attribution-capture.tsx` (neu), `src/components/analytics/internal-links.tsx` (neu), `src/components/forms/{contact,quote,emergency}-form.tsx`, `src/app/api/{contact,quote,emergency}/route.ts`, `src/lib/api/crm.ts`, `src/lib/api/n8n-webhooks.ts`, `src/app/layout.tsx`, `src/app/blog/[slug]/page.tsx`, `src/app/rechner/page.tsx`, `src/app/datenschutz/page.tsx`, `docs/qa/lead-herkunft.mjs` (neu), `VALIDATION_REPORT.md`
