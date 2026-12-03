@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactFormSchema } from "@/lib/validations/contact";
 import { submitContactForm } from "@/lib/api/crm";
+import { sanitizeAttribution } from "@/lib/attribution";
 import { checkRateLimit, getClientIp, RATE_LIMITS } from "@/lib/rate-limit";
 
 /**
@@ -33,6 +34,7 @@ export async function POST(request: NextRequest) {
       phone: validatedData.phone,
       subject: validatedData.subject,
       message: validatedData.message,
+      attribution: sanitizeAttribution(body.attribution),
     });
 
     if (!result.success) {

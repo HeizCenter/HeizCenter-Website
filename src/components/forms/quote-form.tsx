@@ -1,6 +1,7 @@
 "use client";
 
 import { trackLead } from "@/lib/consent";
+import { getLeadAttribution } from "@/lib/attribution";
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
@@ -178,7 +179,7 @@ export function QuoteForm(props: QuoteFormProps) {
       const response = await fetch("/api/quote", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, attribution: getLeadAttribution() }),
       });
 
       const result = await response.json();

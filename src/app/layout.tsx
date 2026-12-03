@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { SITE_URL } from "@/lib/seo";
+import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { ConsentGtm } from "@/components/analytics/consent-gtm";
 import { ConsentVercelAnalytics } from "@/components/analytics/consent-vercel-analytics";
 import { ConsentBanner } from "@/components/consent/consent-banner";
@@ -68,6 +69,7 @@ export default function RootLayout({
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <AttributionCapture />
         <ConsentVercelAnalytics />
         <ConsentBanner />
         <ConsentGtm />

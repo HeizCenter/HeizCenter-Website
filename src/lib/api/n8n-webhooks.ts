@@ -10,6 +10,7 @@
  */
 
 import { LEAD_WEBHOOKS, WEBHOOK_BASE_URL } from "@/lib/config/webhooks";
+import type { LeadAttribution } from "@/lib/attribution";
 
 // Response shape from W-01 v2 (HTTP-200-always pattern)
 interface N8nWebhookResponse {
@@ -68,6 +69,7 @@ interface ContactFormPayload {
   city?: string;
   message?: string;
   service_type?: string;
+  attribution?: LeadAttribution;
 }
 
 export async function submitContactToN8n(data: {
@@ -76,6 +78,7 @@ export async function submitContactToN8n(data: {
   phone: string;
   subject?: string;
   message: string;
+  attribution?: LeadAttribution;
 }): Promise<{ success: boolean; leadId?: number | string; error?: string; message?: string }> {
   // Combine subject + message — schema only carries `message`.
   const fullMessage = data.subject ? `${data.subject}\n\n${data.message}` : data.message;
@@ -85,6 +88,7 @@ export async function submitContactToN8n(data: {
     email: data.email,
     phone: data.phone,
     message: fullMessage,
+    ...(data.attribution && { attribution: data.attribution }),
   };
 
   const result = await submitToWebhook(LEAD_WEBHOOKS.contact, payload as unknown as Record<string, unknown>);
@@ -147,6 +151,7 @@ interface QuoteFormPayload {
   building_year?: string;
   urgency: string;
   message?: string;
+  attribution?: LeadAttribution;
 }
 
 export async function submitQuoteToN8n(data: {
@@ -169,6 +174,7 @@ export async function submitQuoteToN8n(data: {
   buildingYear?: string;
   residents?: string;
   estimatedCost?: string;
+  attribution?: LeadAttribution;
 }): Promise<{ success: boolean; leadId?: number | string; error?: string; message?: string }> {
   // Calculator-only fields are not in W-01 v2 schema → fold into message.
   const calcParts: string[] = [];
@@ -215,6 +221,7 @@ export async function submitQuoteToN8n(data: {
     ...(mappedCurrentHeating && { current_heating: mappedCurrentHeating }),
     ...(validYear && { building_year: validYear }),
     ...(combinedMessage.length > 0 && { message: combinedMessage }),
+    ...(data.attribution && { attribution: data.attribution }),
   };
 
   const result = await submitToWebhook(LEAD_WEBHOOKS.quote, payload as unknown as Record<string, unknown>);
@@ -240,6 +247,7 @@ interface EmergencyFormPayload {
   postal_code?: string;
   city?: string;
   message?: string;
+  attribution?: LeadAttribution;
 }
 
 export async function submitEmergencyToN8n(data: {
@@ -251,6 +259,7 @@ export async function submitEmergencyToN8n(data: {
   city?: string;
   emergencyType: string;
   description?: string;
+  attribution?: LeadAttribution;
 }): Promise<{ success: boolean; leadId?: number | string; error?: string; message?: string }> {
   const payload: EmergencyFormPayload = {
     name: data.name,
@@ -261,6 +270,7 @@ export async function submitEmergencyToN8n(data: {
     ...(data.postalCode && { postal_code: data.postalCode }),
     ...(data.city && { city: data.city }),
     ...(data.description && { message: data.description }),
+    ...(data.attribution && { attribution: data.attribution }),
   };
 
   const result = await submitToWebhook(LEAD_WEBHOOKS.emergency, payload as unknown as Record<string, unknown>);

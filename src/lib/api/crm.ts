@@ -10,6 +10,7 @@ import {
   submitQuoteToN8n,
   submitEmergencyToN8n,
 } from "./n8n-webhooks";
+import type { LeadAttribution } from "@/lib/attribution";
 
 type CrmResult = {
   success: boolean;
@@ -24,6 +25,7 @@ export async function submitContactForm(data: {
   phone: string;
   subject: string;
   message: string;
+  attribution?: LeadAttribution;
 }): Promise<CrmResult> {
   const result = await submitContactToN8n(data);
   return {
@@ -54,6 +56,7 @@ export async function submitQuoteRequest(data: {
   buildingYear?: string;
   residents?: string;
   estimatedCost?: string;
+  attribution?: LeadAttribution;
 }): Promise<CrmResult> {
   const result = await submitQuoteToN8n({
     name: data.name,
@@ -75,6 +78,7 @@ export async function submitQuoteRequest(data: {
     buildingYear: data.buildingYear,
     residents: data.residents,
     estimatedCost: data.estimatedCost,
+    attribution: data.attribution,
   });
   return {
     success: result.success,
@@ -93,6 +97,7 @@ export async function submitEmergencyRequest(data: {
   city: string;
   emergencyType: string;
   description: string;
+  attribution?: LeadAttribution;
 }): Promise<CrmResult> {
   const result = await submitEmergencyToN8n({
     name: data.name,
@@ -103,6 +108,7 @@ export async function submitEmergencyRequest(data: {
     city: data.city,
     emergencyType: data.emergencyType,
     description: data.description,
+    attribution: data.attribution,
   });
   return {
     success: result.success,

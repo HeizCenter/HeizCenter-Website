@@ -13,6 +13,7 @@ import { BlogPostingSchema } from "@/components/schema/blog-posting-schema";
 import { BreadcrumbSchema } from "@/components/schema/breadcrumb-schema";
 import { FAQSchema } from "@/components/schema/faq-schema";
 import { getCanonicalUrl } from "@/lib/seo";
+import { InternalLinks } from "@/components/analytics/internal-links";
 
 interface BlogPostPageProps {
   params: {
@@ -141,15 +142,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   Utilities landen und text-white/text-sm im Artikel-HTML überstimmen.
                   Tabellen, dunkle Boxen und Callouts sind per not-article ausgenommen
                   (enhanceBlogContent setzt die Klasse). */}
-              <div
-                className="article article-slate article-lg max-w-none mb-8
-                  article-headings:tracking-tight article-headings:scroll-mt-20
-                  article-h2:mt-12 article-h2:mb-6
-                  article-h3:mt-10 article-h3:mb-4
-                  article-a:no-underline hover:article-a:underline
-                  article-img:rounded-xl article-img:shadow-lg"
-                dangerouslySetInnerHTML={{ __html: post.content }}
-              />
+              <InternalLinks>
+                <div
+                  className="article article-slate article-lg max-w-none mb-8
+                    article-headings:tracking-tight article-headings:scroll-mt-20
+                    article-h2:mt-12 article-h2:mb-6
+                    article-h3:mt-10 article-h3:mb-4
+                    article-a:no-underline hover:article-a:underline
+                    article-img:rounded-xl article-img:shadow-lg"
+                  dangerouslySetInnerHTML={{ __html: post.content }}
+                />
+              </InternalLinks>
 
               {/* Social Share */}
               <SocialShare

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { emergencyFormSchema } from "@/lib/validations/contact";
 import { submitEmergencyRequest } from "@/lib/api/crm";
+import { sanitizeAttribution } from "@/lib/attribution";
 import { checkRateLimit, getClientIp, RATE_LIMITS } from "@/lib/rate-limit";
 import { CONTACT } from "@/lib/config/contact";
 
@@ -36,6 +37,7 @@ export async function POST(request: NextRequest) {
       city: validatedData.city,
       emergencyType: validatedData.emergencyType,
       description: validatedData.description,
+      attribution: sanitizeAttribution(body.attribution),
     });
 
     if (!result.success) {

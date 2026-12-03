@@ -1,6 +1,7 @@
 "use client";
 
 import { trackLead } from "@/lib/consent";
+import { getLeadAttribution } from "@/lib/attribution";
 import { useState, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -64,7 +65,7 @@ export function ContactForm({ initialMessage = "", initialSubject = "" }: Contac
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, attribution: getLeadAttribution() }),
       });
 
       const result = await response.json();

@@ -16,7 +16,7 @@ export default function DatenschutzPage() {
     <div className="container py-16">
       <div className="max-w-4xl mx-auto prose prose-slate max-w-none break-words">
         <h1 className="text-4xl font-bold mb-2">Datenschutzerklärung</h1>
-        <p className="mb-8 text-sm text-slate-500">Stand: Oktober 2026</p>
+        <p className="mb-8 text-sm text-slate-500">Stand: Dezember 2026</p>
 
         <nav className="mb-8 p-4 bg-slate-50 rounded-lg">
           <h2 className="text-lg font-bold mb-3">Inhaltsverzeichnis</h2>
@@ -189,6 +189,9 @@ export default function DatenschutzPage() {
           <h3 className="text-2xl font-bold mb-4 mt-8">Anfragen über unsere Formulare</h3>
           <p className="mb-4">
             Wenn Sie uns über das Kontaktformular, das Angebotsformular oder das Notdienstformular eine Anfrage senden, verarbeiten wir die Angaben, die Sie dort machen – je nach Formular Name, E-Mail-Adresse, Telefonnummer, Anschrift bzw. Einsatzort, Ihre Nachricht und Angaben zu Ihrem Vorhaben –, um Ihre Anfrage zu bearbeiten. Die als Pflichtfeld gekennzeichneten Angaben benötigen wir dafür; ohne sie können wir Ihre Anfrage nicht bearbeiten.
+          </p>
+          <p className="mb-4">
+            <strong>Herkunft Ihrer Anfrage:</strong> Mit Ihrer Anfrage übermitteln wir außerdem, über welchen Weg Sie auf unsere Website gekommen sind (z. B. Suchmaschine, Anzeige mit Kampagnenname oder Direktaufruf), und die erste aufgerufene Seite. Diese Angaben lesen wir aus der Adresse der aufgerufenen Seite und der verweisenden Website, von der wir nur den Namen (die Domain) übernehmen; die Kennung eines Anzeigenklicks übermitteln wir nicht, und auf Ihrem Gerät wird dafür nichts gespeichert. Wir nutzen sie, um nachzuvollziehen, welche Maßnahmen zu Anfragen führen (Art. 6 Abs. 1 lit. f DSGVO). Sie werden zusammen mit Ihrer Anfrage gespeichert und gelöscht.
           </p>
           <p className="mb-4">
             <strong>Weg Ihrer Anfrage:</strong> Das Formular wird über unseren Website-Hoster Vercel (siehe Abschnitt 2) an unser Automatisierungssystem n8n übermittelt. n8n legt die Anfrage in unserem Kundenverwaltungssystem (Odoo) an. Beide Systeme betreiben wir selbst auf einem gemieteten Server der Hostinger International Ltd. in einem Rechenzentrum in der EU. Zum Schutz vor Missbrauch wird Ihre IP-Adresse zur Begrenzung der Anfragen pro Absender für höchstens etwa 20 Minuten im Arbeitsspeicher gehalten und nicht dauerhaft gespeichert.

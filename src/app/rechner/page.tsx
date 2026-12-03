@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import { PriceCalculator } from "@/components/calculator/price-calculator";
 import { Calculator, CheckCircle, Info, Loader2 } from "lucide-react";
@@ -193,12 +194,12 @@ export default function RechnerPage() {
               Unsere Experten erstellen Ihnen ein individuelles Angebot basierend auf Ihrer Immobilie und beraten Sie zu allen Fördermöglichkeiten.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
+              <Link
                 href="/kontakt?tab=quote"
                 className="inline-flex items-center justify-center px-8 py-4 bg-[#FFCA28] text-slate-900 font-semibold rounded-lg hover:bg-[#F5B800] transition-colors"
               >
                 Genaues Angebot anfragen
-              </a>
+              </Link>
               <a
                 href={`tel:${CONTACT.PHONE_LINK}`}
                 className="inline-flex items-center justify-center px-8 py-4 border-2 border-[#FFCA28] text-[#FFCA28] font-semibold rounded-lg hover:bg-[#FFCA28] hover:text-slate-900 transition-colors"
