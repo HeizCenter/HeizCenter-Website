@@ -1672,3 +1672,26 @@ Agents: hvac-content (Gate 1), code-reviewer (Diff + Kontaktdaten), code-simplif
 
 ### Geaenderte Dateien
 `src/app/karriere/page.tsx`, `src/components/layout/header.tsx`, `docs/qa/header-widths.mjs`, `VALIDATION_REPORT.md`
+
+## Session 2026-12-03 (Herkunft jeder Formularanfrage, HEC-224 Teil 1)
+
+Anlass: Der Anzeigen-Dienstleister bat darum, den Tag-Manager ohne Zustimmung zu laden. Entscheid Jev: Der Tag-Manager bleibt hinter der Einwilligung (HEC-145, Variante A); stattdessen bekommt jede Anfrage ihre Herkunft mit.
+
+### Completed
+- [x] Kontakt-, Angebots- und Notfallformular senden `attribution` mit sechs Feldern: `utm_source`, `utm_medium`, `utm_campaign`, `landing_page`, `referrer_domain`, `ad_click`. Der Einstieg wird einmal je Seitenladen gelesen und nur im Arbeitsspeicher gehalten, kein Cookie, kein Speicher auf dem Gerät. Klick-Kennungen werden nie übertragen. Säuberung im Browser und noch einmal in den drei API-Routen
+- [x] Links in Blog-Artikeln (`InternalLinks`) und der Knopf im Rechner wechseln die Seite ohne Neuladen, sonst ginge der Einstieg verloren; eigene Domain als verweisende Website = `intern`
+- [x] Datenschutzerklärung: Absatz „Herkunft Ihrer Anfrage“, Stand Dezember 2026
+- [x] `docs/qa/lead-herkunft.mjs`: lokal Browser → API-Route → abgefangener Webhook (98 Prüfungen), mit `BASE` ohne echte Anfrage (64). Gegen Prod nach dem Deploy: PASS. Zehn gezielte Defekte: alle rot
+- [x] PR #18, Squash `e4af336`, live seit 03.12. ca. 17:19 Uhr
+
+### Befunde
+- Die Vorschau bei Vercel hat keinen Cookie-Banner (`NEXT_PUBLIC_GTM_ID` nur in Production) und ist per SSO geschützt. Fälle mit Einwilligung lassen sich dort nicht fahren; gemessen wird gegen einen lokalen Prod-Build und gegen Prod
+- Die Auswahl im Cookie-Banner wird nicht übertragen: Die Datenschutzerklärung sagt zu, dass darüber kein Protokoll auf unseren Servern geführt wird (verschoben nach Teil 2, HEC-223)
+- Einfache Links auf den Rechtsseiten laden weiterhin neu; nach Neuladen oder neuem Tab zählt die Anfrage als „Einstieg unbekannt“
+
+### Offene Punkte
+- [ ] n8n W-01 und Odoo tragen die Herkunft noch nicht; Paket liegt in `_docs/n8n/hec224_lead_herkunft/` im Hub (Stand siehe HEC-224)
+
+### Geaenderte Dateien
+`src/lib/attribution.ts` (neu), `src/components/analytics/attribution-capture.tsx` (neu), `src/components/analytics/internal-links.tsx` (neu), `src/components/forms/{contact,quote,emergency}-form.tsx`, `src/app/api/{contact,quote,emergency}/route.ts`, `src/lib/api/crm.ts`, `src/lib/api/n8n-webhooks.ts`, `src/app/layout.tsx`, `src/app/blog/[slug]/page.tsx`, `src/app/rechner/page.tsx`, `src/app/datenschutz/page.tsx`, `docs/qa/lead-herkunft.mjs` (neu), `VALIDATION_REPORT.md`
+Agents: code-reviewer, security-reviewer (zwei Durchgänge), n8n-workflow-builder, code-simplifier ×2, Leserprüfung der Handbuch-Seite
